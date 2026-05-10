@@ -4,31 +4,47 @@ body {
   align-items: center;
   height: 100vh;
   margin: 0;
-  background-color: #1a1a2e;
+  background-color: #0f0f1b; /* רקע כהה מאוד מסביב למסגרת */
   color: #e94560;
-  overflow: hidden;
 }
 
 .retro-font {
   font-family: "Bitcount Grid Double", system-ui;
   font-weight: 700;
   letter-spacing: 2px;
+}
+
+/* עיצוב המסגרת (Frame) - לפי מה שלמדנו מהמורה */
+.frame {
+  background: linear-gradient(#1a1a2e, #16213e); /* מעבר צבעים עמוק */
+  width: 90%;
+  max-width: 500px;
+  min-height: 650px;
+  padding: 30px;
   text-align: center;
+  margin: 20px auto;
+  border: 2px solid #e94560;
+  border-radius: 20px;
+  box-shadow: 0 0 40px rgba(233, 69, 96, 0.25);
 }
 
-.game-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+header h1 {
+  font-size: 45px;
+  color: white;
+  margin: 0;
+  transition: all 0.4s ease;
 }
 
-h1 {
-  font-size: 40px;
-  margin-bottom: 10px;
+header p {
+  font-size: 16px;
+  color: #00d2ff;
+  margin-bottom: 20px;
 }
+
 #scoreBoard {
-  font-size: 24px;
-  margin-bottom: 10px;
+  font-size: 28px;
+  margin-bottom: 15px;
+  color: #ffffff;
 }
 
 /* הגדרת הגריד של הלוח */
@@ -38,9 +54,9 @@ h1 {
   grid-template-rows: repeat(20, 20px);
   width: 400px;
   height: 400px;
-  background-color: #16213e;
-  border: 4px solid #e94560;
-  box-shadow: 0 0 20px rgba(233, 69, 96, 0.4);
+  background-color: rgba(0, 0, 0, 0.3);
+  border: 3px solid #e94560;
+  margin: 0 auto;
 }
 
 /* כל משבצת בלוח */
@@ -48,19 +64,15 @@ h1 {
   width: 20px;
   height: 20px;
   box-sizing: border-box;
-  border: 1px solid rgba(255, 255, 255, 0.02);
 }
 
-/* עיצוב הנחש - אפקט ניאון כחול */
+/* עיצוב הנחש והאוכל */
 .snake {
   background-color: #00d2ff;
-  box-shadow:
-    0 0 10px #00d2ff,
-    inset 0 0 5px white;
+  box-shadow: 0 0 10px #00d2ff;
   border-radius: 4px;
 }
 
-/* עיצוב האוכל - אפקט ניאון ורוד/אדום */
 .food {
   background-color: #e94560;
   box-shadow: 0 0 15px #e94560;
@@ -68,16 +80,19 @@ h1 {
 }
 
 button {
-  margin-top: 20px;
-  padding: 10px 20px;
+  margin-top: 25px;
+  padding: 12px 30px;
   background: transparent;
-  border: 2px solid #e94560;
-  color: #e94560;
+  border: 2px solid #00d2ff;
+  color: #00d2ff;
+  font-size: 18px;
   cursor: pointer;
+  border-radius: 10px;
   transition: 0.3s;
 }
 
 button:hover {
-  background: #e94560;
-  color: white;
+  background: #00d2ff;
+  color: #1a1a2e;
+  box-shadow: 0 0 20px #00d2ff;
 }
