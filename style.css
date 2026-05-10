@@ -1,0 +1,45 @@
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  background-color: #1a1a2e; /* Darker navy for a modern look */
+  color: #e94560; /* Vibrant accent color */
+  font-family: Arial, sans-serif;
+}
+
+/* Applying your custom font settings */
+.retro-font {
+  font-family: "Bitcount Grid Double", system-ui;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+  font-variation-settings:
+    "slnt" 0,
+    "CRSV" 0.5,
+    "ELSH" 0,
+    "ELXP" 0;
+  letter-spacing: 2px;
+}
+
+.game-container {
+  text-align: center;
+}
+
+#gameCanvas {
+  border: 4px solid #e94560;
+  background-color: #16213e;
+  box-shadow: 0 0 30px rgba(233, 69, 96, 0.3);
+}
+
+#scoreBoard {
+  font-size: 32px;
+  margin-top: 20px;
+}
+
+h1 {
+  font-size: 48px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
