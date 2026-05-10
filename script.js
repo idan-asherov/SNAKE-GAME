@@ -1,122 +1,136 @@
-const canvas = document.getElementById("gameCanvas");
-const ctx = canvas.getContext("2d");
-const scoreElement = document.getElementById("scoreBoard");
+// --- הגדרות בסיסיות ---
+const boardDisplay = document.querySelector('.board');
+const scoreDisplay = document.getElementById('scoreBoard');
+const startBtn = document.getElementById('startBtn');
+const header = document.querySelector('h1');
+const snakeIcon = document.getElementById('snakeIcon');
 
-// Game Constants
-const gridSize = 20;
-const tileCount = canvas.width / gridSize;
-
-// Game State
+const width = 20;
+let squares = [];
+let snake = [2, 1, 0]; 
+let direction = 1;
+let foodIndex = 0;
 let score = 0;
-let dx = gridSize; // Horizontal velocity
-let dy = 0;        // Vertical velocity
-let snake = [
-    { x: gridSize * 5, y: gridSize * 5 },
-    { x: gridSize * 4, y: gridSize * 5 },
-    { x: gridSize * 3, y: gridSize * 5 }
-];
-let food = { x: 0, y: 0 };
-let gameRunning = true;
+let intervalTime = 200;
+let timerId = 0;
 
-// Initialize Game
-function main() {
-    if (didGameEnd()) {
-        displayGameOver();
-        return;
-    }
-
-    setTimeout(function onTick() {
-        clearCanvas();
-        drawFood();
-        advanceSnake();
-        drawSnake();
-        main();
-    }, 100); // Game Speed
+// --- 1. עיצוב ראשוני דרך JS (Learning) ---
+// אנחנו נותנים ללוח ולכותרת סטיילינג התחלתי ישירות מהקוד
+function applyInitialStyles() {
+    header.style.color = "#e94560";
+    header.style.textShadow = "0 0 15px rgba(233, 69, 96, 0.8)";
+    header.style.transition = "all 0.4s ease-in-out";
+    
+    boardDisplay.style.borderRadius = "8px";
+    boardDisplay.style.transition = "border-color 0.3s ease";
 }
 
-// Create first food piece
-createFood();
-main();
-
-// ---------------------------------------------------------
-// Core Functions
-// ---------------------------------------------------------
-
-function clearCanvas() {
-    ctx.fillStyle = "#16213e";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-}
-
-function drawSnake() {
-    snake.forEach((part, index) => {
-        ctx.fillStyle = index === 0 ? "#e94560" : "#0f3460"; // Head vs Body
-        ctx.strokeStyle = "#ffffff";
-        ctx.fillRect(part.x, part.y, gridSize - 2, gridSize - 2);
-    });
-}
-
-function advanceSnake() {
-    const head = { x: snake[0].x + dx, y: snake[0].y + dy };
-    snake.unshift(head);
-
-    const didEatFood = snake[0].x === food.x && snake[0].y === food.y;
-    if (didEatFood) {
-        score += 10;
-        scoreElement.innerHTML = `Score: ${score}`;
-        createFood();
-    } else {
-        snake.pop();
+// --- 2. בניית הלוח (DOM Style) ---
+function createBoard() {
+    for (let i = 0; i < width * width; i++) {
+        const square = document.createElement('div');
+        square.classList.add('square');
+        // עיצוב דינמי למשבצות כדי ליצור גריד עדין
+        square.style.border = "1px solid rgba(255, 255, 255, 0.02)";
+        boardDisplay.appendChild(square);
+        squares.push(square);
     }
 }
 
-function didGameEnd() {
-    for (let i = 4; i < snake.length; i++) {
-        if (snake[i].x === snake[0].x && snake[i].y === snake[0].y) return true;
+// --- 3. לוגיקת אנימציה לאייקון (Advanced Styling) ---
+let scale = 1;
+let rotation = 0;
+function animateSnakeIcon() {
+    scale = 1 + Math.sin(Date.now() / 300) * 0.1; // אפקט נשימה
+    rotation = Math.sin(Date.now() / 500) * 10;   // אפקט נדנוד
+    
+    snakeIcon.style.display = "inline-block";
+    snakeIcon.style.transform = `scale(${scale}) rotate(${rotation}deg)`;
+    snakeIcon.style.filter = "drop-shadow(0 0 8px #00d2ff)";
+    
+    requestAnimationFrame(animateSnakeIcon);
+}
+
+// --- 4. ניהול המשחק ---
+function startGame() {
+    // איפוס עיצובים
+    header.style.transform = "scale(1)";
+    boardDisplay.style.borderColor = "#e94560";
+
+    // ניקוי לוח
+    snake.forEach(index => squares[index].classList.remove('snake'));
+    if(squares[foodIndex]) squares[foodIndex].classList.remove('food');
+    clearInterval(timerId);
+    
+    score = 0;
+    direction = 1;
+    intervalTime = 200;
+    snake = [2, 1, 0];
+    scoreDisplay.innerText = "Score: " + score;
+    
+    snake.forEach(index => squares[index].classList.add('snake'));
+    generateFood();
+    timerId = setInterval(moveOutcome, intervalTime);
+}
+
+function moveOutcome() {
+    // בדיקת פסילה
+    if (
+        (snake[0] + width >= (width * width) && direction === width) || 
+        (snake[0] % width === width - 1 && direction === 1) ||         
+        (snake[0] % width === 0 && direction === -1) ||                
+        (snake[0] - width < 0 && direction === -width) ||               
+        squares[snake[0] + direction].classList.contains('snake')      
+    ) {
+        // עיצוב "הפסד" דרך JS
+        header.style.color = "#555";
+        header.style.transform = "scale(0.8)";
+        boardDisplay.style.borderColor = "#555";
+        return clearInterval(timerId);
     }
-    const hitLeftWall = snake[0].x < 0;
-    const hitRightWall = snake[0].x > canvas.width - gridSize;
-    const hitTopWall = snake[0].y < 0;
-    const hitBottomWall = snake[0].y > canvas.height - gridSize;
 
-    return hitLeftWall || hitRightWall || hitTopWall || hitBottomWall;
+    const tail = snake.pop();
+    squares[tail].classList.remove('snake');
+    snake.unshift(snake[0] + direction);
+    
+    if (squares[snake[0]].classList.contains('food')) {
+        squares[snake[0]].classList.remove('food');
+        squares[tail].classList.add('snake');
+        snake.push(tail);
+        generateFood();
+        score++;
+        scoreDisplay.innerText = "Score: " + score;
+        
+        // הבהוב של הלוח כשאוכלים (Styling Feedback)
+        boardDisplay.style.borderColor = "#00d2ff";
+        setTimeout(() => boardDisplay.style.borderColor = "#e94560", 150);
+
+        clearInterval(timerId);
+        intervalTime *= 0.95;
+        timerId = setInterval(moveOutcome, intervalTime);
+    }
+    
+    squares[snake[0]].classList.add('snake');
 }
 
-function createFood() {
-    food.x = Math.floor(Math.random() * tileCount) * gridSize;
-    food.y = Math.floor(Math.random() * tileCount) * gridSize;
+function generateFood() {
+    do {
+        foodIndex = Math.floor(Math.random() * squares.length);
+    } while (squares[foodIndex].classList.contains('snake'));
+    squares[foodIndex].classList.add('food');
 }
 
-function drawFood() {
-    ctx.fillStyle = "#2ecc71";
-    ctx.fillRect(food.x, food.y, gridSize - 2, gridSize - 2);
+function control(e) {
+    if (e.keyCode === 39 && direction !== -1) direction = 1;
+    else if (e.keyCode === 38 && direction !== width) direction = -width;
+    else if (e.keyCode === 37 && direction !== 1) direction = -1;
+    else if (e.keyCode === 40 && direction !== -width) direction = width;
 }
 
-function displayGameOver() {
-    ctx.fillStyle = "white";
-    ctx.font = "30px 'Bitcount Grid Double'";
-    ctx.fillText("GAME OVER", canvas.width / 6.5, canvas.height / 2);
-}
+document.addEventListener('keydown', control);
+startBtn.addEventListener('click', startGame);
 
-// ---------------------------------------------------------
-// Input Logic
-// ---------------------------------------------------------
-
-function changeDirection(event) {
-    const LEFT_KEY = 37;
-    const RIGHT_KEY = 39;
-    const UP_KEY = 38;
-    const DOWN_KEY = 40;
-
-    const keyPressed = event.keyCode;
-    const goingUp = dy === -gridSize;
-    const goingDown = dy === gridSize;
-    const goingRight = dx === gridSize;
-    const goingLeft = dx === -gridSize;
-
-    if (keyPressed === LEFT_KEY && !goingRight) { dx = -gridSize; dy = 0; }
-    if (keyPressed === UP_KEY && !goingDown) { dx = 0; dy = -gridSize; }
-    if (keyPressed === RIGHT_KEY && !goingLeft) { dx = gridSize; dy = 0; }
-    if (keyPressed === DOWN_KEY && !goingUp) { dx = 0; dy = gridSize; }
-}
-
-document.addEventListener("keydown", changeDirection);
+// הפעלה ראשונית
+applyInitialStyles();
+createBoard();
+animateSnakeIcon();

@@ -4,42 +4,80 @@ body {
   align-items: center;
   height: 100vh;
   margin: 0;
-  background-color: #1a1a2e; /* Darker navy for a modern look */
-  color: #e94560; /* Vibrant accent color */
-  font-family: Arial, sans-serif;
+  background-color: #1a1a2e;
+  color: #e94560;
+  overflow: hidden;
 }
 
-/* Applying your custom font settings */
 .retro-font {
   font-family: "Bitcount Grid Double", system-ui;
-  font-optical-sizing: auto;
   font-weight: 700;
-  font-style: normal;
-  font-variation-settings:
-    "slnt" 0,
-    "CRSV" 0.5,
-    "ELSH" 0,
-    "ELXP" 0;
   letter-spacing: 2px;
-}
-
-.game-container {
   text-align: center;
 }
 
-#gameCanvas {
-  border: 4px solid #e94560;
-  background-color: #16213e;
-  box-shadow: 0 0 30px rgba(233, 69, 96, 0.3);
-}
-
-#scoreBoard {
-  font-size: 32px;
-  margin-top: 20px;
+.game-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 h1 {
-  font-size: 48px;
+  font-size: 40px;
   margin-bottom: 10px;
-  text-transform: uppercase;
+}
+#scoreBoard {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+/* הגדרת הגריד של הלוח */
+.board {
+  display: grid;
+  grid-template-columns: repeat(20, 20px);
+  grid-template-rows: repeat(20, 20px);
+  width: 400px;
+  height: 400px;
+  background-color: #16213e;
+  border: 4px solid #e94560;
+  box-shadow: 0 0 20px rgba(233, 69, 96, 0.4);
+}
+
+/* כל משבצת בלוח */
+.square {
+  width: 20px;
+  height: 20px;
+  box-sizing: border-box;
+  border: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+/* עיצוב הנחש - אפקט ניאון כחול */
+.snake {
+  background-color: #00d2ff;
+  box-shadow:
+    0 0 10px #00d2ff,
+    inset 0 0 5px white;
+  border-radius: 4px;
+}
+
+/* עיצוב האוכל - אפקט ניאון ורוד/אדום */
+.food {
+  background-color: #e94560;
+  box-shadow: 0 0 15px #e94560;
+  border-radius: 50%;
+}
+
+button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  background: transparent;
+  border: 2px solid #e94560;
+  color: #e94560;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #e94560;
+  color: white;
 }
