@@ -3,25 +3,29 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Snake Game - Collision Logic</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bitcount+Grid+Double:wght@100..900&display=swap"
-      rel="stylesheet"
-    />
+    <title>Snake Game - Arcade Edition</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <div class="frame">
+    <div class="game-container">
       <header>
-        <h1 class="retro-font"><span id="snakeIcon">🐍</span> SNAKE GAME</h1>
-        <p>Learning: Collision Detection & Game Over</p>
+        <h1>🐍 SNAKE ARCADE</h1>
+        <div class="subtitle">Speed up on every bite!</div>
       </header>
-      <div id="scoreBoard" class="retro-font">Score: 0</div>
+
+      <div class="stats-panel">
+        <div id="scoreBoard">SCORE: <span>0</span></div>
+        <div id="speedBoard">SPEED: <span>200ms</span></div>
+      </div>
+
       <div class="board"></div>
-      <button id="startBtn" class="retro-font">START GAME</button>
+
+      <button id="startBtn">START MISSION</button>
     </div>
+
+    <audio id="eatSound" src="eat.mp3" preload="auto"></audio>
+    <audio id="gameOverSound" src="game-over.mp3" preload="auto"></audio>
+
     <script src="script.js"></script>
   </body>
 </html>
